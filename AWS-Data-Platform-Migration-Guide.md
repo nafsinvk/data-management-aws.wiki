@@ -305,20 +305,9 @@ graph TB
   - More control over data transformation
   - Can handle complex business logic
 
-#### 3. **Storage Strategy**
-```
-Short-term (3-6 months):
-├── Start with S3 Data Lake
-├── Use Parquet format for better performance
-└── Implement partitioning (year/month/day)
 
-Long-term (6-12 months):
-├── Add Redshift for frequently accessed data
-├── Implement Delta Lake (Iceberg) for transactional needs
-└── Use Lake Formation for governance
-```
 
-#### 4. **Processing Recommendations**
+#### 3. **Processing Recommendations**
 
 | Workload Type | Recommended Service | Rationale |
 |--------------|-------------------|-----------|
@@ -328,7 +317,7 @@ Long-term (6-12 months):
 | Real-time dashboards | Redshift | Fast query performance |
 | Data quality checks | Lambda + Step Functions | Event-driven, low cost |
 
-#### 5. **Cost Optimization Tips**
+#### 4. **Cost Optimization Tips**
 
 1. **Start with Serverless**
    - Use Athena for queries instead of keeping Redshift running
@@ -345,7 +334,7 @@ Long-term (6-12 months):
    Cold Data (90+ days): S3 Glacier
    ```
 
-#### 6. **Governance Setup**
+#### 5. **Governance Setup**
 
 ```mermaid
 graph LR
@@ -360,25 +349,7 @@ graph LR
     end
 ```
 
-### Implementation Roadmap
 
-**Month 1-2: Foundation**
-- Set up S3 buckets with proper structure
-- Configure DMS for Oracle EBS migration
-- Implement AppFlow for Salesforce data
-- Create Glue Data Catalog
-
-**Month 3-4: Processing**
-- Develop Glue ETL jobs for data transformation
-- Set up Athena for ad-hoc queries
-- Implement data quality checks
-- Configure EventBridge for orchestration
-
-**Month 5-6: Analytics**
-- Deploy Redshift Serverless for BI workloads
-- Connect BI tools (QuickSight, Tableau)
-- Implement Lake Formation for security
-- Set up monitoring and alerting
 
 ### Key Success Factors
 
